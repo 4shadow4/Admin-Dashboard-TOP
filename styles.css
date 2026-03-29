@@ -113,7 +113,9 @@ button{
     color: #060f2b;
     cursor: pointer;
 
-    transition: 0.2s;
+    transition: transform 0.2s ease;
+    will-change: transform;
+    transform: translateZ(0);
 }
 
 button:hover{
@@ -166,8 +168,6 @@ img:nth-of-type(3){
 .glass {
 
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
 
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -203,13 +203,17 @@ img:nth-of-type(3){
     height: 100%;
 
     display: grid;
-    grid-template-rows: 10% repeat(5, 40px) 10% repeat(3,40px);
+    grid-template-rows: 10% repeat(5, 40px) 1fr repeat(3,40px);
     
 }
 
 .sidebar button{
     background-color: transparent;
     border: none;
+}
+
+.sidebar button:nth-of-type(7){
+    max-height: 80px;
 }
 
 .sidebar :first-child{
@@ -262,8 +266,6 @@ img:nth-of-type(3){
 
 .projects > div{
     background: rgba(255, 255, 255, 0.08);
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
 
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.15);
@@ -277,6 +279,14 @@ img:nth-of-type(3){
         "divText divText divText divText"
         ". firstimage secondimage thirdimage";
     gap: 10px; 
+
+    transition: transform 0.2s ease;
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+.projects > div:hover{
+    transform: scale(1.07);
 }
 
 .announcements{
